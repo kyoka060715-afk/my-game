@@ -1,0 +1,1308 @@
+/* ===========================================================
+   请出示学生证 · S0 骨架 · 屏幕布局
+   全部坐标来自规格 §2（1920×1080 绝对坐标）
+   =========================================================== */
+
+/* ---------- SCR-00 启动 ---------- */
+#SCR-00 { background: var(--paper); }
+
+/* 全屏背景图：cover 铺满，居中裁切，不变形 */
+.scr00-bg {
+  left: 0; top: 0;
+  width: 1920px; height: 1080px;
+}
+
+.scr00-bg img { object-fit: cover; object-position: center center; }
+
+/* 背景图自带标题与文字，页面不再叠 HTML 标题层 */
+
+/* 按钮图标：位置与大小按「游戏主页图（有icon）」量取（原图 ×0.6707） */
+.scr00-btn {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .1s ease;
+}
+
+.scr00-btn:hover { transform: translateY(-4px) scale(1.02); }
+.scr00-btn:active { transform: translateY(2px) scale(.995); }
+.scr00-btn:focus-visible { outline: 4px solid var(--teal); outline-offset: 6px; border-radius: 28px; }
+
+.scr00-btn-new { left: 260px; top: 635px; width: 475px; height: 202px; }
+.scr00-btn-save { left: 261px; top: 853px; width: 475px; height: 202px; }
+
+.scr00-gear {
+  position: absolute;
+  left: 64px; top: 42px;
+  width: 132px; height: 128px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .1s ease;
+}
+
+.scr00-gear:hover { transform: scale(1.05); }
+.scr00-gear:active { transform: scale(.96); }
+.scr00-gear:focus-visible { outline: 4px solid var(--teal); outline-offset: 6px; border-radius: 50%; }
+
+.scr00-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr00-art img { object-fit: contain; object-position: center center; }
+.scr00-art.is-missing { border-radius: 24px; }
+
+/* 存档暂不可用：靠点击提示表达，不改图标亮度/颜色 */
+
+.scr00-version {
+  position: absolute;
+  left: 60px; top: 1034px;
+  width: 190px; height: 30px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .82);
+}
+
+/* ---------- SCR-01 主菜单 ---------- */
+#SCR-01 { background: var(--paper); }
+
+#SCR-01::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  background:
+    radial-gradient(1200px 520px at 50% 108%, rgba(246, 199, 208, .35), rgba(246, 199, 208, 0) 70%),
+    radial-gradient(700px 400px at 50% 0%, rgba(127, 211, 222, .16), rgba(127, 211, 222, 0) 70%);
+}
+
+.scr01-logo {
+  position: absolute;
+  left: 600px; top: 160px;
+  width: 720px; height: 200px;
+  text-align: center;
+}
+
+.scr01-title {
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  line-height: 1.1;
+}
+
+.scr01-sub {
+  margin-top: 18px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.scr01-buttons {
+  position: absolute;
+  left: 840px; top: 520px;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.scr01-save {
+  position: absolute;
+  left: 84px; top: 940px;
+  width: 600px; height: 40px;
+  font-size: 16px;
+  line-height: 40px;
+  color: var(--muted);
+}
+
+.scr01-version {
+  position: absolute;
+  left: 1600px; top: 1000px;
+  width: 280px; height: 32px;
+  font-size: 14px;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* ---------- SCR-03 关卡选择（按「游戏关卡选择界面参考图」重排） ---------- */
+#SCR-03 { background: #CFF2EB; }
+
+/* 返回 / 设置：直接用裁边后的图标，圆形本身即按钮外观 */
+.scr03-back,
+.scr03-settings {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .1s ease;
+}
+
+.scr03-back { left: 50px; top: 32px; width: 123px; height: 123px; }
+.scr03-settings { left: 1747px; top: 37px; width: 123px; height: 120px; }
+
+.scr03-back:hover,
+.scr03-settings:hover { transform: translateY(-3px) scale(1.04); }
+
+.scr03-back:active,
+.scr03-settings:active { transform: translateY(1px) scale(.98); }
+
+.scr03-back:focus-visible,
+.scr03-settings:focus-visible {
+  outline: 4px solid #2F6B5C;
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.scr03-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr03-art img { object-fit: contain; object-position: center center; }
+
+.scr03-title {
+  position: absolute;
+  left: 700px; top: 279px;
+  width: 472px; height: 76px;
+  line-height: 76px;
+  text-align: center;
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #2F6B5C;
+}
+
+/* 全屏容器只做定位，不拦截空白区点击；卡片自身恢复可点 */
+.scr03-badges {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  pointer-events: none;
+}
+
+.badge {
+  position: absolute;
+  top: 442px;
+  width: 240px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+
+.badge:hover { transform: translateY(-5px); }
+.badge:active { transform: translateY(0); }
+
+.badge-name {
+  height: 52px;
+  line-height: 52px;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #2F6B5C;
+  white-space: nowrap;
+}
+
+.badge-thumb {
+  position: relative;
+  margin-top: 20px;
+  width: 240px; height: 240px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #BFE7DC;
+  box-shadow: 0 10px 20px rgba(47, 107, 92, .16);
+}
+
+.badge-thumb img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.badge.thumb-missing .badge-thumb img { display: none; }
+
+.badge.thumb-missing .badge-thumb::before {
+  content: "缺图：关卡缩略图";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #6F9A90;
+}
+
+/* 未解锁：保留缩略图，只加一层薄纱与角标（参考图无此状态，按现有逻辑保留） */
+.badge.is-locked {
+  cursor: not-allowed;
+}
+
+.badge.is-locked:hover { transform: none; }
+
+.badge.is-locked .badge-name { color: #7FA79C; }
+
+.badge.is-locked .badge-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, .28);
+}
+
+.badge-lock {
+  position: absolute;
+  right: 10px; top: 84px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: rgba(47, 107, 92, .90);
+  color: #FFF;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- SCR-04 关卡开场 ---------- */
+.scr04-bg {
+  left: 0; top: 0;
+  width: 1920px; height: 1080px;
+}
+
+.scr04-bg img { object-fit: cover; object-position: center center; }
+
+.scr04-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(58, 49, 52, .45);
+}
+
+.scr04-rules {
+  left: 1560px; top: 120px;
+  width: 320px; height: 160px;
+  padding: 18px 20px;
+  border-width: 3px;
+}
+
+.scr04-rules-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.scr04-rules-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.scr04-skip {
+  position: absolute;
+  left: 1830px; top: 40px;
+}
+
+.scr04-scene {
+  position: absolute;
+  left: 120px; top: 300px;
+  width: 1200px; height: 96px;
+  line-height: 96px;
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #FFF;
+  text-shadow: 0 4px 0 rgba(58, 49, 52, .35);
+}
+
+/* 对话框：整块就是「对话框玩家」素材本身（含头像、名牌、蓝边白底），不叠任何自制边框/底色 */
+.scr04-dialog {
+  position: absolute;
+  left: 264px; top: 662px;
+  width: 1300px; height: 361px;
+  cursor: pointer;
+}
+
+.scr04-art {
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+}
+
+.scr04-art img { object-fit: fill; object-position: center center; }
+
+/* 文字只落在素材白底内区（避开左/上蓝边、头像与名牌） */
+.scr04-text {
+  position: absolute;
+  left: 149px; top: 118px;
+  width: 1091px; height: 190px;
+  font-size: 28px;
+  line-height: 1.85;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+/* ［ ］内的关键词：浅红色 */
+.scr04-text .hl { color: #E2778A; }
+
+.scr04-next {
+  position: absolute;
+  right: 36px; bottom: 29px;
+  width: 120px; height: 44px;
+  line-height: 44px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+  cursor: pointer;
+}
+
+/* ---------- SCR-05 检查界面（第一关 · 运动会） ----------
+   图层（由下到上，按「第一关界面层级参考图」）：
+   0 操场背景 / 1 NPC 立绘 / 2 玩家手部（桌面+双手）/ 3 学生证·号码布 /
+   4 NPC 对话框 / 5 正确·错误按钮 / 6 人数计数 / 7 设置
+   ----------------------------------------------------- */
+.scr05-bg { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 0; }
+.scr05-bg img { object-fit: cover; object-position: center center; }
+
+/* 左上角：已检查人数 / 总人数（每判定一人 +1，不论对错） */
+.scr05-count {
+  position: absolute;
+  left: 40px; top: 26px;
+  height: 78px;
+  padding: 0 26px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 4px solid var(--ink);
+  border-radius: 39px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 6px 0 rgba(58, 49, 52, .18);
+  z-index: 6;
+}
+
+.scr05-count-label {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.scr05-count-num {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-num);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.scr05-count-num .sl { margin: 0 5px; font-size: 26px; color: var(--muted); }
+.scr05-count-num .total { font-size: 30px; color: var(--ink-soft); }
+
+/* 右上角设置：点击先给占位提示 */
+.scr05-settings {
+  position: absolute;
+  left: 1802px; top: 24px;
+  width: 92px; height: 88px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 7;
+  transition: transform .1s ease;
+}
+
+.scr05-settings:hover { transform: translateY(-3px) scale(1.05); }
+.scr05-settings:active { transform: translateY(1px) scale(.97); }
+.scr05-settings:focus-visible { outline: 4px solid var(--teal); outline-offset: 6px; border-radius: 50%; }
+
+.scr05-gear-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr05-gear-art img { object-fit: contain; object-position: center center; }
+
+/* NPC 立绘：换人时淡入淡出（opacity 由 JS 控制） */
+.scr05-npc {
+  left: 44px; top: 116px;
+  width: 640px; height: 836px;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity .26s ease;
+  pointer-events: none;
+}
+
+/* 出示的证件与号码布：对话结束后淡入；图中未出现，按「桌面之上的证物」置于手部之上 */
+.scr05-card {
+  left: 800px; top: 148px;
+  width: 500px; height: 297px;
+  opacity: 0;
+  overflow: visible;
+  z-index: 3;
+  transition: opacity .3s ease;
+}
+
+.scr05-bib {
+  left: 1340px; top: 152px;
+  width: 440px; height: 233px;
+  opacity: 0;
+  overflow: visible;
+  z-index: 3;
+  transition: opacity .3s ease;
+}
+
+/* 本关只看学生证时：证件居中占据原「学生证 + 号码布」区域 */
+.scr05-card.is-single { left: 1040px; }
+
+.scr05-card img,
+.scr05-bib img { object-fit: contain; object-position: center center; }
+
+.scr05-card img { filter: drop-shadow(0 16px 22px rgba(58, 49, 52, .22)); }
+.scr05-bib img { filter: drop-shadow(0 16px 22px rgba(58, 49, 52, .20)); }
+
+/* ---------- 第三关（美食节）扩展区 ----------
+   证件区：学生证 + 摊位申请表；物品区在证件下方、对话框上方，不遮挡对话框与判定按钮
+   面板坐标：证件 760,150 / 申请表 1206,126 / 物品 800,462（高 188，底 650）
+   ----------------------------------------------------- */
+.scr05-name {
+  position: absolute;
+  left: 760px; top: 100px;
+  height: 42px;
+  padding: 0 22px;
+  line-height: 42px;
+  border: 3px solid var(--ink);
+  border-radius: 21px;
+  background: rgba(255, 255, 255, .94);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #2F6B5C;
+  z-index: 3;
+  display: none;
+}
+
+/* 第三关：学生证缩到左侧，右侧让给申请表 */
+.scr05-card.is-vendor { left: 760px; top: 150px; width: 420px; height: 249px; }
+
+.scr05-paper {
+  position: absolute;
+  left: 1206px; top: 126px;
+  width: 340px; height: 318px;
+  z-index: 3;
+  display: none;
+  overflow: visible;
+}
+
+/* 表单素材 3:4，contain 后约 238×318，水平居中 */
+.scr05-paper-art {
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 14px 20px rgba(58, 49, 52, .22));
+  transition: filter .2s ease;
+}
+
+.scr05-paper-art img { object-fit: contain; object-position: center center; }
+
+/* 过期后整张表单灰化 */
+.scr05-paper.is-expired .scr05-paper-art { filter: grayscale(.85) drop-shadow(0 14px 20px rgba(58, 49, 52, .22)); }
+
+.scr05-paper-name {
+  position: absolute;
+  left: 70px; top: 150px;
+  width: 200px; height: 36px;
+  line-height: 36px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #4A3B33;
+  text-align: center;
+}
+
+.scr05-paper-status {
+  position: absolute;
+  left: 66px; top: 198px;
+  width: 150px; height: 48px;
+  line-height: 44px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  border: 4px double #2F6B5C;
+  border-radius: 10px;
+  color: #2F6B5C;
+  background: rgba(255, 255, 255, .55);
+  transform: rotate(-7deg);
+}
+
+.scr05-paper.is-expired .scr05-paper-status {
+  border-color: #C4526A;
+  color: #C4526A;
+}
+
+/* 第四关：游客摊主用游客标识替代申请表，方形牌占上半，姓名与状态落在下方 */
+.scr05-paper.is-visitor .scr05-paper-art { height: 208px; }
+
+.scr05-paper.is-visitor .scr05-paper-name {
+  left: 50px; top: 206px;
+  width: 240px;
+}
+
+.scr05-paper.is-visitor .scr05-paper-status {
+  left: 62px; top: 246px;
+  width: 158px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  border-color: #B5763A;
+  color: #B5763A;
+}
+
+.scr05-paper.is-visitor .scr05-paper-cap { background: #B5763A; }
+
+.scr05-paper-cap {
+  position: absolute;
+  left: 8px; top: -18px;
+  height: 32px;
+  padding: 0 14px;
+  line-height: 32px;
+  border-radius: 16px;
+  background: #2F6B5C;
+  color: #FFF;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 摊位物品区：默认盖住，点击后才展示 */
+.scr05-items {
+  position: absolute;
+  left: 800px; top: 462px;
+  width: 1080px; height: 188px;
+  z-index: 3;
+  display: none;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.scr05-items-head {
+  position: absolute;
+  left: 20px; right: 20px; top: 12px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scr05-items-title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #2F6B5C;
+}
+
+.scr05-items-sub {
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.scr05-items-grid {
+  position: absolute;
+  left: 18px; right: 18px; top: 48px; bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 物品卡：违禁品与正常物品统一外观，避免用样式泄题 */
+.goods {
+  width: 116px; height: 118px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 4px 0 rgba(58, 49, 52, .12);
+  text-align: center;
+  overflow: hidden;
+}
+
+.goods-ico {
+  position: relative;
+  width: 116px; height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goods-ico img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.goods-label {
+  height: 36px;
+  line-height: 30px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* 正常物品用纯 CSS 简图，尺寸与图标接近 */
+.shape { position: relative; width: 64px; height: 60px; }
+
+.shape-tomato { width: 58px; height: 52px; border-radius: 50%; background: #E88A9A; border: 3px solid var(--ink); }
+.shape-tomato::before {
+  content: ""; position: absolute; left: 50%; top: -14px; width: 22px; height: 14px;
+  margin-left: -11px; border-radius: 50% 50% 0 0; background: #7FB97A; border: 3px solid var(--ink); border-bottom: 0;
+}
+
+.shape-cabbage { width: 62px; height: 54px; border-radius: 50% 50% 44% 44%; background: #A9D6A0; border: 3px solid var(--ink); }
+.shape-cabbage::before {
+  content: ""; position: absolute; left: 12px; top: 10px; width: 34px; height: 30px;
+  border-left: 3px solid rgba(58, 49, 52, .55); border-right: 3px solid rgba(58, 49, 52, .55); border-radius: 50%;
+}
+
+.shape-bowl { width: 62px; height: 34px; margin-top: 12px; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 32px 32px; background: #FFF; }
+.shape-bowl::before {
+  content: ""; position: absolute; left: -3px; top: -9px; width: 56px; height: 14px;
+  border: 3px solid var(--ink); border-radius: 50%; background: #F6C7D0;
+}
+
+.shape-ladle { width: 58px; height: 58px; border-radius: 50%; background: #D8DEE0; border: 3px solid var(--ink); }
+.shape-ladle::before {
+  content: ""; position: absolute; right: -24px; top: 24px; width: 28px; height: 9px;
+  background: #C8A27A; border: 3px solid var(--ink); border-radius: 5px;
+}
+
+.shape-tray { width: 68px; height: 42px; margin-top: 8px; border-radius: 12px; background: #D3A87D; border: 3px solid var(--ink); }
+.shape-tray::before {
+  content: ""; position: absolute; left: 9px; top: 7px; right: 9px; bottom: 7px;
+  border: 3px solid rgba(58, 49, 52, .45); border-radius: 8px;
+}
+
+.shape-chopsticks { width: 62px; height: 44px; margin-top: 8px; }
+.shape-chopsticks::before,
+.shape-chopsticks::after {
+  content: ""; position: absolute; left: 6px; top: 8px; width: 50px; height: 7px;
+  background: #C8A27A; border: 3px solid var(--ink); border-radius: 4px; transform: rotate(18deg);
+}
+.shape-chopsticks::after { top: 24px; transform: rotate(18deg) translateX(4px); }
+
+.shape-apron { width: 52px; height: 58px; margin-top: 4px; background: #F6C7D0; border: 3px solid var(--ink); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+.shape-apron::before {
+  content: ""; position: absolute; left: 12px; top: 8px; width: 28px; height: 8px;
+  border: 3px solid var(--ink); border-radius: 5px;
+}
+
+.shape-cloth { width: 60px; height: 48px; margin-top: 8px; border: 3px solid var(--ink); border-radius: 8px; background: repeating-linear-gradient(0deg, #BFE7DC 0 8px, #A9D6C9 8px 16px); }
+
+/* 第四关正常二手货：纯 CSS 简图，与违禁品图标同一卡片规格 */
+.shape-book { width: 58px; height: 46px; margin-top: 6px; border: 3px solid var(--ink); border-radius: 4px 10px 10px 4px; background: #7FB6D8; }
+.shape-book::before {
+  content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 4px;
+  background: rgba(58, 49, 52, .45);
+}
+.shape-book::after {
+  content: ""; position: absolute; left: 24px; top: 10px; right: 8px; height: 3px;
+  border-radius: 2px; background: rgba(255, 255, 255, .75);
+  box-shadow: 0 10px 0 rgba(255, 255, 255, .75);
+}
+
+.shape-doll { width: 56px; height: 60px; }
+.shape-doll::before {
+  content: ""; position: absolute; left: 9px; top: 0; width: 38px; height: 34px;
+  border: 3px solid var(--ink); border-radius: 50%; background: #E8B27D;
+}
+.shape-doll::after {
+  content: ""; position: absolute; left: 4px; top: 30px; width: 48px; height: 30px;
+  border: 3px solid var(--ink); border-radius: 16px 16px 12px 12px; background: #F6C7D0;
+}
+
+.shape-cup { width: 40px; height: 50px; margin-top: 4px; border: 3px solid var(--ink); border-radius: 6px 6px 16px 16px; background: #FFF; }
+.shape-cup::before {
+  content: ""; position: absolute; right: -17px; top: 10px; width: 16px; height: 22px;
+  border: 3px solid var(--ink); border-left: 0; border-radius: 0 12px 12px 0;
+}
+
+.shape-clothes { width: 62px; height: 52px; margin-top: 6px; border: 3px solid var(--ink); background: #BFE7DC; clip-path: polygon(24% 0, 76% 0, 100% 22%, 84% 40%, 84% 100%, 16% 100%, 16% 40%, 0 22%); }
+
+.shape-shoes { width: 64px; height: 36px; margin-top: 12px; border: 3px solid var(--ink); border-radius: 8px 22px 10px 10px; background: #C8D6E8; }
+.shape-shoes::before {
+  content: ""; position: absolute; left: 8px; top: 8px; width: 20px; height: 4px;
+  border-radius: 2px; background: rgba(58, 49, 52, .35);
+  box-shadow: 0 8px 0 rgba(58, 49, 52, .35);
+}
+
+.shape-cd { width: 58px; height: 58px; border: 3px solid var(--ink); border-radius: 50%; background: conic-gradient(#D9C7F0, #BFE7DC, #F6C7D0, #D9C7F0); }
+.shape-cd::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px;
+  margin: -8px 0 0 -8px; border: 3px solid var(--ink); border-radius: 50%; background: #FFF;
+}
+
+.shape-bag { width: 56px; height: 44px; margin-top: 10px; border: 3px solid var(--ink); border-radius: 6px 6px 12px 12px; background: #E8B27D; }
+.shape-bag::before {
+  content: ""; position: absolute; left: 12px; top: -18px; width: 26px; height: 20px;
+  border: 3px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0;
+}
+
+.shape-toy { width: 50px; height: 50px; margin-top: 6px; border: 3px solid var(--ink); border-radius: 10px; background: #F6C7D0; }
+.shape-toy::before {
+  content: ""; position: absolute; left: 8px; top: 12px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--ink); box-shadow: 18px 0 0 var(--ink);
+}
+.shape-toy::after {
+  content: ""; position: absolute; left: 12px; bottom: 8px; width: 20px; height: 4px;
+  border-radius: 2px; background: var(--ink);
+}
+
+.shape-lamp { width: 56px; height: 58px; }
+.shape-lamp::before {
+  content: ""; position: absolute; left: 2px; top: 0; width: 52px; height: 30px;
+  border: 3px solid var(--ink); background: #F2D98B;
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+.shape-lamp::after {
+  content: ""; position: absolute; left: 24px; top: 28px; width: 6px; height: 24px;
+  border: 3px solid var(--ink); border-radius: 3px; background: #C8A27A;
+}
+
+/* 遮挡层：点击后开箱展示 */
+.scr05-items-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 21px;
+  background:
+    repeating-linear-gradient(135deg, rgba(47, 107, 92, .07) 0 14px, rgba(47, 107, 92, .14) 14px 28px),
+    #F6F1EA;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #2F6B5C;
+  cursor: pointer;
+}
+
+.scr05-items.is-open .scr05-items-cover { display: none; }
+.scr05-items.is-open .scr05-items-sub { color: #2F6B5C; }
+
+
+/* 玩家手部前景：压在 NPC 立绘之上（第二层），对话框再压在桌面之上 */
+.scr05-hands {
+  left: 0; top: 380px;
+  width: 1920px; height: 700px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scr05-hands img { object-fit: fill; object-position: center bottom; }
+
+/* NPC 对话框：整块用素材（含左上名牌与蓝边白底），不叠自制边框 */
+.scr05-dialog {
+  position: absolute;
+  left: 230px; top: 700px;
+  width: 1120px; height: 285px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .24s ease;
+  z-index: 4;
+}
+
+.scr05-dlg-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr05-dlg-art img { object-fit: fill; object-position: center center; }
+
+/* 文字只落在素材白底内区（避开名牌与上/左蓝边） */
+.scr05-text {
+  position: absolute;
+  left: 52px; top: 52px;
+  width: 1010px; height: 158px;
+  font-size: 26px;
+  line-height: 1.75;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.scr05-text .hl { color: #E2778A; }
+
+.scr05-next {
+  position: absolute;
+  right: 30px; bottom: 24px;
+  width: 100px; height: 38px;
+  line-height: 38px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transition: opacity .2s ease;
+}
+
+/* 判定按钮：正确 / 错误（素材图），画面右下方 */
+.scr05-judge {
+  position: absolute;
+  left: 1394px; top: 764px;
+  display: flex;
+  gap: 26px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .24s ease;
+  z-index: 5;
+}
+
+.scr05-btn {
+  position: relative;
+  width: 164px; height: 164px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .1s ease;
+}
+
+.scr05-btn:hover { transform: translateY(-4px) scale(1.04); }
+.scr05-btn:active { transform: translateY(2px) scale(.98); }
+.scr05-btn:focus-visible { outline: 4px solid var(--teal); outline-offset: 6px; border-radius: 50%; }
+
+.scr05-btn-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr05-btn-art img { object-fit: contain; object-position: center center; }
+
+/* ---------- SCR-02 设置 ---------- */
+#SCR-02 { background: var(--paper); }
+
+#SCR-02::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1100px 480px at 50% 108%, rgba(246, 199, 208, .30), rgba(246, 199, 208, 0) 70%),
+    radial-gradient(760px 420px at 50% 0%, rgba(127, 211, 222, .16), rgba(127, 211, 222, 0) 70%);
+}
+
+.scr02-back {
+  position: absolute;
+  left: 50px; top: 32px;
+  width: 123px; height: 123px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .1s ease;
+  z-index: 3;
+}
+
+.scr02-back:hover { transform: translateY(-3px) scale(1.04); }
+.scr02-back:active { transform: translateY(1px) scale(.98); }
+.scr02-back:focus-visible { outline: 4px solid #2F6B5C; outline-offset: 6px; border-radius: 50%; }
+
+.scr02-back-art { left: 0; top: 0; width: 100%; height: 100%; }
+
+.scr02-title {
+  position: absolute;
+  left: 660px; top: 118px;
+  width: 600px; height: 96px;
+  line-height: 96px;
+  text-align: center;
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #2F6B5C;
+  z-index: 1;
+}
+
+.scr02-panel {
+  left: 360px; top: 300px;
+  width: 1200px; height: 470px;
+  padding: 24px 64px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+/* 两行等分 416px 内容区（470 - 上下边框 3 - 上下 padding 24），每行 208px，垂直居中 */
+.scr02-row {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.scr02-label {
+  flex: 0 0 250px;
+  width: 250px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.scr02-step {
+  position: relative;
+  flex: 0 0 96px;
+  width: 96px; height: 96px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .08s ease;
+}
+
+.scr02-step:hover { transform: scale(1.06); }
+.scr02-step:active { transform: scale(.96); }
+.scr02-step:focus-visible { outline: 4px solid var(--teal); outline-offset: 4px; border-radius: 50%; }
+
+.scr02-step-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr02-step-art img { object-fit: contain; object-position: center center; }
+
+.scr02-vol-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 28px;
+  margin: 0 20px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #EDE4DF;
+  overflow: hidden;
+}
+
+.scr02-vol-fill {
+  height: 100%;
+  width: 60%;
+  background: var(--teal);
+  transition: width .12s linear;
+}
+
+.scr02-vol-value {
+  flex: 0 0 100px;
+  width: 100px;
+  text-align: center;
+  font-family: var(--font-num);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.scr02-actions {
+  position: absolute;
+  left: 640px; top: 840px;
+  display: flex;
+  gap: 80px;
+  z-index: 2;
+}
+
+.scr02-action {
+  position: relative;
+  width: 280px; height: 119px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .1s ease;
+}
+
+.scr02-action:hover { transform: translateY(-4px) scale(1.02); }
+.scr02-action:active { transform: translateY(2px); }
+.scr02-action:focus-visible { outline: 4px solid var(--teal); outline-offset: 6px; border-radius: 32px; }
+
+.scr02-action-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr02-action-art img { object-fit: fill; object-position: center center; }
+
+/* ---------- SCR-06 关卡结算（对话式结尾屏） ---------- */
+.scr06-dialog { cursor: pointer; }
+
+/* 印章：双线边框 + 轻微旋转，落下时由大到小砸在画面上 */
+.scr06-stamp {
+  position: absolute;
+  left: 610px; top: 246px;
+  width: 700px; height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 14px solid currentColor;
+  border-radius: 22px;
+  font-size: 132px;
+  font-weight: 900;
+  letter-spacing: 18px;
+  padding-left: 18px;
+  color: #D0504F;
+  opacity: 0;
+  transform: rotate(-14deg) scale(1.5);
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.scr06-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 5px solid currentColor;
+  border-radius: 12px;
+  opacity: .65;
+}
+
+.scr06-stamp.is-win { color: #D0504F; }
+.scr06-stamp.is-lose { color: #8C8A88; }
+
+.scr06-stamp.is-in {
+  animation: stampDrop .42s cubic-bezier(.2, .85, .3, 1) forwards;
+}
+
+@keyframes stampDrop {
+  0%   { opacity: 0; transform: translateY(-180px) rotate(-26deg) scale(1.7); }
+  62%  { opacity: .94; transform: translateY(8px) rotate(-12deg) scale(.97); }
+  100% { opacity: .92; transform: translateY(0) rotate(-14deg) scale(1); }
+}
+
+.scr06-continue {
+  position: absolute;
+  right: 40px; bottom: 40px;
+  width: 280px; height: 86px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: var(--pink);
+  box-shadow: 0 6px 0 rgba(58, 49, 52, .12);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .1s ease;
+  z-index: 7;
+}
+
+.scr06-continue:hover { transform: translateY(-2px); }
+.scr06-continue:active { transform: translateY(2px); }
+.scr06-continue:focus-visible { outline: 4px solid var(--teal); outline-offset: 4px; }
+
+/* ---------- SCR-07 存档 / 读档（6 档位） ----------
+   6 格 3 列 × 2 行：卡片 520×300，列 x=140/700/1260，行 y=250/590
+   容器 140,250 起，1640×660，gap 40
+   ----------------------------------------------------- */
+#SCR-07 { background: #CFF2EB; }
+
+#SCR-07::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  background:
+    radial-gradient(1100px 480px at 50% 108%, rgba(127, 211, 222, .26), rgba(127, 211, 222, 0) 70%),
+    radial-gradient(760px 420px at 50% 0%, rgba(246, 199, 208, .22), rgba(246, 199, 208, 0) 70%);
+  pointer-events: none;
+}
+
+/* 返回 / 设置：沿用关卡选择屏的图标与点击热区 */
+.scr07-back,
+.scr07-settings {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .1s ease;
+  z-index: 6;
+}
+
+.scr07-back { left: 50px; top: 32px; width: 123px; height: 123px; }
+.scr07-settings { left: 1747px; top: 37px; width: 123px; height: 120px; }
+
+.scr07-back:hover,
+.scr07-settings:hover { transform: translateY(-3px) scale(1.04); }
+
+.scr07-back:active,
+.scr07-settings:active { transform: translateY(1px) scale(.98); }
+
+.scr07-back:focus-visible,
+.scr07-settings:focus-visible {
+  outline: 4px solid #2F6B5C;
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.scr07-art { left: 0; top: 0; width: 100%; height: 100%; }
+.scr07-art img { object-fit: contain; object-position: center center; }
+
+.scr07-title {
+  position: absolute;
+  left: 0; top: 104px;
+  width: 1920px; height: 84px;
+  line-height: 84px;
+  text-align: center;
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #2F6B5C;
+}
+
+.scr07-hint {
+  position: absolute;
+  left: 0; top: 192px;
+  width: 1920px; height: 40px;
+  line-height: 40px;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.scr07-slots {
+  position: absolute;
+  left: 140px; top: 250px;
+  width: 1640px; height: 660px;
+  display: grid;
+  grid-template-columns: repeat(3, 520px);
+  grid-template-rows: repeat(2, 300px);
+  gap: 40px;
+}
+
+.save-slot {
+  position: relative;
+  width: 520px; height: 300px;
+  padding: 32px 36px;
+  border: 4px solid var(--ink);
+  border-radius: 32px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--font);
+  text-align: left;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.save-slot:hover { transform: translateY(-6px); }
+.save-slot:active { transform: translateY(-1px); }
+.save-slot:focus-visible { outline: 4px solid var(--teal); outline-offset: 4px; }
+
+.save-slot.is-empty {
+  border-style: dashed;
+  border-color: #8FBCAF;
+  background: rgba(255, 255, 255, .62);
+  box-shadow: none;
+}
+
+.save-slot.is-bad {
+  border-color: #E8A9B8;
+  background: var(--pink-pale);
+}
+
+.save-slot-no {
+  font-family: var(--font-num);
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #2F6B5C;
+}
+
+.save-slot.is-empty .save-slot-no { color: #7FA79C; }
+.save-slot.is-bad .save-slot-no { color: #C97A8B; }
+
+.save-slot-state {
+  margin-top: 14px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #2F6B5C;
+}
+
+.save-slot.is-empty .save-slot-state { color: #6F9A90; }
+.save-slot.is-bad .save-slot-state { color: #C4526A; }
+
+.save-slot-time {
+  margin-top: 10px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.save-slot-progress {
+  position: absolute;
+  left: 36px; right: 36px; bottom: 30px;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+}
+
+.save-slot.is-empty .save-slot-progress { color: #7FA79C; }
+.save-slot.is-bad .save-slot-progress { color: #B06A79; }
+
+/* 弹层：有内容档位 → 存档 / 读档 / 取消；读档再进一层确认 */
+.scr07-modal {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(36, 31, 34, .45);
+  z-index: 8;
+}
+
+.scr07-modal.is-on { display: flex; }
+
+.scr07-modal-card {
+  position: relative;
+  width: 760px;
+  padding: 44px 48px 40px;
+  border: 4px solid var(--ink);
+  border-radius: 36px;
+  background: var(--paper-2);
+  box-shadow: 0 10px 0 rgba(58, 49, 52, .12), 0 26px 60px rgba(58, 49, 52, .28);
+  text-align: center;
+}
+
+.scr07-modal.is-confirm .scr07-modal-actions { display: none; }
+.scr07-modal:not(.is-confirm) .scr07-confirm { display: none; }
+
+.scr07-modal-title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #2F6B5C;
+}
+
+.scr07-modal-info {
+  margin-top: 18px;
+  min-height: 76px;
+  font-size: 21px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.scr07-modal-actions,
+.scr07-confirm-actions {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.scr07-confirm-text {
+  margin-top: 24px;
+  font-size: 21px;
+  line-height: 1.8;
+  color: #B04A60;
+}
+
+.scr07-act {
+  min-width: 180px;
+  height: 76px;
+  padding: 0 26px;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  background: var(--pink);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 0 rgba(58, 49, 52, .14);
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+
+.scr07-act:hover { transform: translateY(-2px); }
+.scr07-act:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(58, 49, 52, .14); }
+.scr07-act:focus-visible { outline: 4px solid var(--teal); outline-offset: 4px; }
+
+.scr07-act-ghost { background: var(--paper-2); }
