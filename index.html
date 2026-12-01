@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>请出示学生证</title>
+<link rel="icon" href="assets/ui/app_icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- SCR-00 启动（背景图自带标题，不再叠 HTML 标题层） -->
+    <section class="screen is-active" id="SCR-00">
+      <div class="pic scr00-bg" data-asset="ui.menuMain" data-label="主页图"></div>
+      <button class="scr00-gear" id="scr00-settings" type="button" aria-label="设置" title="设置">
+        <div class="pic scr00-art" data-asset="icon.btnGear" data-label="设置图标"></div>
+      </button>
+      <button class="scr00-btn scr00-btn-new" id="scr00-new" type="button" aria-label="新游戏" title="新游戏">
+        <div class="pic scr00-art" data-asset="icon.btnNew" data-label="新游戏图标"></div>
+      </button>
+      <button class="scr00-btn scr00-btn-save" id="scr00-save" type="button" aria-label="存档" title="存档">
+        <div class="pic scr00-art" data-asset="icon.btnSave" data-label="存档图标"></div>
+      </button>
+      <div class="scr00-version">v0.1 · S0 骨架</div>
+    </section>
+
+    <!-- SCR-01 主菜单 -->
+    <section class="screen" id="SCR-01">
+      <div class="scr01-logo">
+        <div class="scr01-title">请出示学生证</div>
+        <div class="scr01-sub">校门口的那个窗口，今天归你管</div>
+      </div>
+      <div class="scr01-buttons">
+        <button class="btn btn-primary" id="btn-newgame">开始游戏</button>
+        <button class="btn btn-secondary is-disabled" id="btn-continue" disabled>继续游戏</button>
+        <button class="btn btn-secondary" id="btn-settings">设置</button>
+        <button class="btn btn-secondary" id="btn-quit">退出</button>
+      </div>
+      <div class="scr01-save">还没有值周记录</div>
+      <div class="scr01-version">v0.1 · S0</div>
+    </section>
+
+    <!-- SCR-02 设置（总音量 / BGM 音量 / 存档读档占位） -->
+    <section class="screen" id="SCR-02">
+      <button class="scr02-back" id="scr02-back" type="button" aria-label="返回" title="返回">
+        <div class="pic scr02-back-art" data-asset="icon.btnBack" data-label="返回图标"></div>
+      </button>
+      <div class="scr02-title">设置</div>
+
+      <div class="panel scr02-panel">
+        <div class="scr02-row">
+          <div class="scr02-label">总音量</div>
+          <button class="scr02-step" id="scr02-vol-down" type="button" aria-label="降低音量" title="降低音量">
+            <div class="pic scr02-step-art" data-asset="icon.btnMinus" data-label="音量减"></div>
+          </button>
+          <div class="scr02-vol-track"><div class="scr02-vol-fill" id="scr02-vol-fill"></div></div>
+          <div class="scr02-vol-value" id="scr02-vol-value">60%</div>
+          <button class="scr02-step" id="scr02-vol-up" type="button" aria-label="提高音量" title="提高音量">
+            <div class="pic scr02-step-art" data-asset="icon.btnPlus" data-label="音量加"></div>
+          </button>
+        </div>
+
+        <div class="scr02-row">
+          <div class="scr02-label">BGM 音量</div>
+          <button class="scr02-step" id="scr02-bgmvol-down" type="button" aria-label="降低 BGM 音量" title="降低 BGM 音量">
+            <div class="pic scr02-step-art" data-asset="icon.btnMinus" data-label="BGM音量减"></div>
+          </button>
+          <div class="scr02-vol-track"><div class="scr02-vol-fill" id="scr02-bgmvol-fill"></div></div>
+          <div class="scr02-vol-value" id="scr02-bgmvol-value">70%</div>
+          <button class="scr02-step" id="scr02-bgmvol-up" type="button" aria-label="提高 BGM 音量" title="提高 BGM 音量">
+            <div class="pic scr02-step-art" data-asset="icon.btnPlus" data-label="BGM音量加"></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="scr02-actions">
+        <button class="scr02-action" id="scr02-save" type="button" aria-label="存档" title="存档">
+          <div class="pic scr02-action-art" data-asset="icon.btnSave" data-label="存档按钮"></div>
+        </button>
+        <button class="scr02-action" id="scr02-load" type="button" aria-label="读档" title="读档">
+          <div class="pic scr02-action-art" data-asset="icon.btnLoad" data-label="读档按钮"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCR-03 关卡选择（按「游戏关卡选择界面参考图」重排） -->
+    <section class="screen" id="SCR-03">
+      <button class="scr03-back" id="scr03-back" type="button" aria-label="返回主页" title="返回主页">
+        <div class="pic scr03-art" data-asset="icon.btnBack" data-label="返回图标"></div>
+      </button>
+      <button class="scr03-settings" id="scr03-settings" type="button" aria-label="设置" title="设置">
+        <div class="pic scr03-art" data-asset="icon.btnGear" data-label="设置图标"></div>
+      </button>
+      <div class="scr03-title">选择关卡</div>
+      <div class="scr03-badges" id="scr03-badges"></div>
+    </section>
+
+    <!-- SCR-04 关卡开场 -->
+    <section class="screen" id="SCR-04">
+      <div class="pic scr04-bg" data-asset="bg.lv1" data-label="场景背景"></div>
+      <div class="scr04-mask"></div>
+      <div class="panel scr04-rules" id="scr04-rules">
+        <div class="scr04-rules-title">本关要查什么</div>
+        <div class="scr04-rules-body" id="scr04-rules-body"></div>
+      </div>
+      <button class="icon-btn scr04-skip" id="scr04-skip">→</button>
+      <div class="scr04-scene" id="scr04-scene">① 运动会 · 体育场西口</div>
+      <div class="scr04-dialog" id="scr04-dialog">
+        <div class="pic scr04-art" data-asset="ui.dialogPlayer" data-label="玩家对话框"></div>
+        <div class="scr04-text" id="scr04-text"></div>
+        <div class="scr04-next" id="scr04-next">继续</div>
+      </div>
+    </section>
+
+    <!-- SCR-05 检查界面（第一关 · 运动会） -->
+    <section class="screen" id="SCR-05">
+      <div class="pic scr05-bg" data-asset="bg.lv1" data-label="操场背景"></div>
+
+      <div class="scr05-count">
+        <span class="scr05-count-label">已检查</span>
+        <span class="scr05-count-num"><span id="c-checked">0</span><span class="sl">/</span><span class="total" id="c-total">10</span></span>
+      </div>
+
+      <button class="scr05-settings" id="scr05-settings" type="button" aria-label="设置" title="设置">
+        <div class="pic scr05-gear-art" data-asset="icon.btnGear" data-label="设置图标"></div>
+      </button>
+
+      <div class="pic scr05-npc" id="scr05-npc" data-label="NPC 立绘"></div>
+      <div class="pic scr05-card" id="scr05-card" data-label="学生证"></div>
+      <div class="pic scr05-bib" id="scr05-bib" data-label="号码布"></div>
+
+      <!-- 第三关（美食节）：摊主姓名、摊位申请表、摊位物品区（默认被盖住，点击查看） -->
+      <div class="scr05-name" id="scr05-name"></div>
+      <div class="scr05-paper" id="scr05-paper">
+        <div class="pic scr05-paper-art" id="scr05-paper-art" data-asset="ui.formApply" data-label="申请表"></div>
+        <div class="scr05-paper-name" id="scr05-paper-name"></div>
+        <div class="scr05-paper-status" id="scr05-paper-status"></div>
+        <div class="scr05-paper-cap" id="scr05-paper-cap">摊位申请表</div>
+      </div>
+      <div class="scr05-items" id="scr05-items">
+        <div class="scr05-items-head">
+          <span class="scr05-items-title">摊位物品</span>
+          <span class="scr05-items-sub" id="scr05-items-sub">点击查看</span>
+        </div>
+        <div class="scr05-items-grid" id="scr05-items-grid"></div>
+        <div class="scr05-items-cover" id="scr05-items-cover">点击查看摊位物品</div>
+      </div>
+
+      <!-- 玩家手部前景：压在 NPC 立绘之上，呈现坐在桌后的视角 -->
+      <div class="pic scr05-hands" data-asset="ui.playerHands" data-label="玩家手部"></div>
+
+      <div class="scr05-dialog" id="scr05-dialog">
+        <div class="pic scr05-dlg-art" id="scr05-dlg-art" data-label="NPC 对话框"></div>
+        <div class="scr05-text" id="scr05-text"></div>
+        <div class="scr05-next" id="scr05-next">继续</div>
+      </div>
+
+      <div class="scr05-judge" id="scr05-judge">
+        <button class="scr05-btn" id="btn-pass" type="button" aria-label="正确" title="正确">
+          <div class="pic scr05-btn-art" data-asset="icon.okBtn" data-label="正确"></div>
+        </button>
+        <button class="scr05-btn" id="btn-hold" type="button" aria-label="错误" title="错误">
+          <div class="pic scr05-btn-art" data-asset="icon.ngBtn" data-label="错误"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCR-06 关卡结算（对话式结尾屏，四关通用模板） -->
+    <section class="screen" id="SCR-06">
+      <div class="pic scr04-bg" id="scr06-bg" data-label="结算背景"></div>
+      <div class="scr04-mask"></div>
+
+      <div class="scr06-stamp" id="scr06-stamp" aria-hidden="true"></div>
+
+      <div class="scr04-dialog scr06-dialog" id="scr06-dialog">
+        <div class="pic scr04-art" data-asset="ui.dialogPlayer" data-label="玩家对话框"></div>
+        <div class="scr04-text" id="scr06-text"></div>
+        <div class="scr04-next" id="scr06-next">继续</div>
+      </div>
+
+      <button class="scr06-continue" id="scr06-continue" type="button">返回关卡选择</button>
+    </section>
+
+    <!-- SCR-07 存档选择（6 档位） -->
+    <section class="screen" id="SCR-07">
+      <button class="scr07-back" id="scr07-back" type="button" aria-label="返回" title="返回">
+        <div class="pic scr07-art" data-asset="icon.btnBack" data-label="返回图标"></div>
+      </button>
+      <button class="scr07-settings" id="scr07-settings" type="button" aria-label="设置" title="设置">
+        <div class="pic scr07-art" data-asset="icon.btnGear" data-label="设置图标"></div>
+      </button>
+
+      <div class="scr07-title">存档 / 读档</div>
+      <div class="scr07-hint">空档位点击即保存；已有档位可选择存档或读档</div>
+
+      <div class="scr07-slots" id="scr07-slots"></div>
+
+      <div class="scr07-modal" id="scr07-modal">
+        <div class="scr07-modal-card">
+          <div class="scr07-modal-title" id="scr07-modal-title">档位 01</div>
+          <div class="scr07-modal-info" id="scr07-modal-info"></div>
+
+          <div class="scr07-modal-actions" id="scr07-modal-actions">
+            <button class="scr07-act" id="scr07-act-save" type="button">存档到本档</button>
+            <button class="scr07-act" id="scr07-act-load" type="button">读取本档</button>
+            <button class="scr07-act scr07-act-ghost" id="scr07-act-cancel" type="button">取消</button>
+          </div>
+
+          <div class="scr07-confirm" id="scr07-confirm">
+            <div class="scr07-confirm-text">读取该存档会覆盖当前未保存的进度，确定吗？</div>
+            <div class="scr07-confirm-actions">
+              <button class="scr07-act" id="scr07-confirm-yes" type="button">确定读档</button>
+              <button class="scr07-act scr07-act-ghost" id="scr07-confirm-no" type="button">取消</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+    <div class="grid-overlay" id="grid-overlay"></div>
+  </div>
+</div>
+
+<div class="dev-panel" id="dev-panel">
+  <div class="dev-title">DEV · S0</div>
+  <div class="dev-row" id="dev-screen">screen: SCR-00</div>
+  <div class="dev-row" id="dev-scale">scale: 1.000</div>
+  <div class="dev-row" id="dev-assets">assets: 0 / 0</div>
+  <div class="dev-actions">
+    <button data-jump="SCR-00">00</button>
+    <button data-jump="SCR-01">01</button>
+    <button data-jump="SCR-03">03</button>
+    <button data-jump="SCR-04">04</button>
+    <button data-jump="SCR-05">05</button>
+    <button data-jump="SCR-07">07</button>
+  </div>
+  <div class="dev-actions">
+    <button id="dev-unlock">解锁全部</button>
+    <button id="dev-grid">分区网格</button>
+  </div>
+  <div class="dev-actions">
+    <button id="dev-win">结算·胜利</button>
+    <button id="dev-lose">结算·失败</button>
+  </div>
+  <div class="dev-hint">F2 显示/隐藏</div>
+</div>
+
+<script src="js/00-boot.js"></script>
+<script src="js/10-assets.js"></script>
+<script src="js/20-data-levels.js"></script>
+<script src="js/30-router.js"></script>
+<script src="js/50-screens.js"></script>
+<script src="js/99-debug.js"></script>
+</body>
+</html>
